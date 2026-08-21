@@ -1,0 +1,36 @@
+services:
+  ros2-jazzy:
+    build:
+      context: .
+      args:
+        USERNAME: ${USER:-rosuser}
+        USER_UID: ${UID:-1001}
+        USER_GID: ${GID:-1001}
+
+    container_name: ros2-jazzy-workspace
+    network_mode: host
+    stdin_open: true
+    working_dir: /ros2_ws
+    user: ${USER:-rosuser}
+
+    environment:
+      - ROS_DOMAIN_ID=42
+      - ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+      - DISPLAY=:0
+      - XDG_RUNTIME_DIR=/tmp/runtime-gabe
+
+    volumes:
+      # Persistent build cache
+      - workspace:/ros2_ws
+
+      # Source code overlay
+      - ./src:/ros2_ws/src
+
+      # X11 for GUI
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+
+volumes:
+  workspace:
+    name: "ros2-jazzy-ws"
+    external: true
