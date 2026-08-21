@@ -1,0 +1,3 @@
+[submodule "src/CapstoneSpiderRobot"]
+	path = src/CapstoneSpiderRobot
+	url = git@github.com:gminton07/CapstoneSpiderRobot.git
