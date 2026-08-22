@@ -1,5 +1,7 @@
 services:
   jazzy:
+    build: .
+
     image: gminton07/ros2-jazzy-full:latest
 
     user: "${UID:-1001}:${GID:-1001}"
@@ -13,6 +15,7 @@ services:
       - ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
       - DISPLAY=:0
       - XDG_RUNTIME_DIR=/tmp/runtime-gabe
+      - GZ_VERSION=harmonic
 
     volumes:
       # Persistent build cache

@@ -20,16 +20,15 @@ RUN apt-get update && \
 	apt-get install -y --no-install-recommends \
 	tree \
 	vim \
+	ros-jazzy-joint-state-publisher-gui \
 	ros-jazzy-ros2-control \
 	ros-jazzy-ros2-controllers \
 	&& rm -rf /var/lib/apt/lists/*
-# ??? ROSDEP ???
 
-# Image already has the entrypoint && CMD stuff
-# I THINK
-
+# Change user and add stuff to their bashrc
 USER $USERNAME
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-RUN echo "alias .w='source /ros2_ws/install/setup.bash'\n \
-alias cbs='colcon build --symlink-install'\n \
+RUN echo "alias .w='source /ros2_ws/install/setup.bash && echo -E "\\e[36mWorkspace sourced\\e[0m"'\n\
+alias cbs='colcon build --symlink-install'\n\ 
 alias cbspkg='cbs --packages-select'\n" >> ~/.bashrc
+RUN echo "clear" >> ~/.bashrc
