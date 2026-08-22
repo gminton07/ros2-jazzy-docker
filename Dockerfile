@@ -30,3 +30,6 @@ RUN apt-get update && \
 
 USER $USERNAME
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+RUN echo "alias .w='source /ros2_ws/install/setup.bash'\n \
+alias cbs='colcon build --symlink-install'\n \
+alias cbspkg='cbs --packages-select'\n" >> ~/.bashrc
