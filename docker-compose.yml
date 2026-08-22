@@ -7,7 +7,6 @@ services:
     network_mode: host
     stdin_open: true
     working_dir: /ros2_ws
-      #user: ${USER:-rosuser}
 
     environment:
       - ROS_DOMAIN_ID=42

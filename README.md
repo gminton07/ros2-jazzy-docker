@@ -1,7 +1,22 @@
 # Docker Container for ROS2 Jazzy Projects
 
-Use docker-compose to build
+Must have Docker Desktop and WSL (Windows) installed. Only build the image if you know whats happening.
 
-docker-compose exec to enter interactive terminal
+Currently, submodule SpiderCapstoneRobot is included.
 
-needs a "ros2-jazzy-ws" volume
+## Commands
+- Build image
+    - Not necessary unless changing Dockerfile / docker-compose specs
+    - ``` docker build --tag gminton07/ros2-jazzy-full:[tag] \ docker push gminton07/ros2-jazzy-full:[tag] ```
+
+- Start container
+    - ``` docker-compose up -d ```
+
+- Enter container interactively
+    - ``` docker-compose exec jazzy /bin/bash ```
+
+- Stop container
+    - ``` docker-compose down ```
+
+## Volumes
+Uses a Docker volume called "ros2-jazzy-ws" (that you must create) to hold colcon build caches.
