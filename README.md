@@ -4,19 +4,24 @@ Must have Docker Desktop and WSL (Windows) installed. Only build the image if yo
 
 Currently, submodule SpiderCapstoneRobot is included.
 
+## Volumes
+
+Uses a Docker volume called "ros2-jazzy-ws" to hold colcon build caches.
+
 ## Commands
-- Build image
-    - Not necessary unless changing Dockerfile / docker-compose specs
-    - ``` docker build --tag gminton07/ros2-jazzy-full:[tag] \ docker push gminton07/ros2-jazzy-full:[tag] ```
+- Create volume 
+    - ``` docker volume create ros2-jazzy-ws ```
 
-- Start container
-    - ``` docker-compose up -d ```
+- Build container
+    - ``` docker-compose up -d --build ```
 
-- Enter container interactively
-    - ``` docker-compose exec jazzy /bin/bash ```
+- Start & enter container
+    - ``` docker-compose up -d && docker-compose exec jazzy /bin/bash```
 
 - Stop container
     - ``` docker-compose down ```
 
-## Volumes
-Uses a Docker volume called "ros2-jazzy-ws" (that you must create) to hold colcon build caches.
+### Other commands
+- Build image
+    - Not necessary unless changing Dockerfile / docker-compose specs
+    - ``` docker build --tag gminton07/ros2-jazzy-full:[tag] && docker push gminton07/ros2-jazzy-full:[tag] ```

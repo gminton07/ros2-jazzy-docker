@@ -8,7 +8,8 @@ ARG ROS_WS=/ros2_ws
 
 # Create user
 RUN groupadd --gid $USER_GID $USERNAME && \
-	useradd --uid $USER_UID --gid $USER_GID -m $USERNAME
+	useradd --uid $USER_UID --gid $USER_GID -m $USERNAME && \
+	usermod -aG dialout $USERNAME
 
 # Setup ros2 workspace
 RUN mkdir -p $ROS_WS/src && \
