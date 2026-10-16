@@ -24,6 +24,8 @@ RUN apt-get update && \
 	ros-jazzy-joint-state-publisher-gui \
 	ros-jazzy-ros2-control \
 	ros-jazzy-ros2-controllers \
+	ros-jazzy-gz-ros2-control \
+	ros-jazzy-gz-ros2-control-demos \
 	&& rm -rf /var/lib/apt/lists/*
 
 # Change user and add stuff to their bashrc

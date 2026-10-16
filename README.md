@@ -24,7 +24,7 @@ Uses a Docker volume called "ros2-jazzy-ws" to hold colcon build caches.
 ### Other commands
 - Build image
     - Not necessary unless changing Dockerfile / docker-compose specs
-    - ``` docker build --tag gminton07/ros2-jazzy-full:[tag] && docker push gminton07/ros2-jazzy-full:[tag] ```
+    - ``` docker build --tag gminton07/ros2-jazzy-full:[tag] . && docker push gminton07/ros2-jazzy-full:[tag] ```
 
 ## Scripts
 - .bind-hardware.sh - Bind hardware modules from Windows to WSL using usbipd
