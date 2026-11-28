@@ -31,8 +31,7 @@ RUN apt-get update && \
 # Change user and add stuff to their bashrc
 USER $USERNAME
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-RUN echo "alias .w='source /ros2_ws/install/setup.bash && echo -E "\\e[36mWorkspace sourced\\e[0m"'\n\
-alias cbs='colcon build --symlink-install'\n\ 
-alias cbspkg='cbs --packages-select'\n\
-export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:/ros2_ws/install/spider_capstone_description/share/" >> ~/.bashrc
+RUN echo "source ~/alias.sh" >> ~/.bashrc
 RUN echo "clear" >> ~/.bashrc
+
+COPY ./alias.sh /home/$USERNAME/.
