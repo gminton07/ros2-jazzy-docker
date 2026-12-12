@@ -31,7 +31,7 @@ RUN apt-get update && \
 # Change user and add stuff to their bashrc
 USER $USERNAME
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-RUN echo "source ~/alias.sh" >> ~/.bashrc
+RUN echo "source ~/alias.bash" >> ~/.bashrc
 RUN echo "clear" >> ~/.bashrc
 
-COPY ./alias.sh /home/$USERNAME/.
+COPY ./alias.bash /home/$USERNAME/.
