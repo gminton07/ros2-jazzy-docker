@@ -4,7 +4,7 @@ alias .ws="cd /ros2_ws"
 alias myalias="tail -n 20 ~/alias.bash && alias"
 
 # ENV Vars
-export GZ_SIM_RESOURCE_PATH="$GZ_SIM_RESOURCE_PATH:/ros2_ws/install/spider_capstone_description/share/:/ros2_ws/install/spider_gazebo/share/spider_gazebo/models/"
+export GZ_SIM_RESOURCE_PATH="$GZ_SIM_RESOURCE_PATH:/ros2_ws/install/spider_capstone_description/share/:/ros2_ws/install/spider_gz_models/share/spider_gz_models/models/"
 
 # Other functions
 # Colcon build family:
