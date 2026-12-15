@@ -13,8 +13,11 @@ docker volume create ros2-jazzy-ws
 ./.docker-open.sh -ud
 ```
 
-## Volumes
+## Custom Aliases
+There are some custom shortcuts -- mostly for colcon build.
+Use ``` myalias ``` inside the container to view.
 
+## Volumes
 Uses a Docker volume called "ros2-jazzy-ws" to hold colcon build caches.
 
 
