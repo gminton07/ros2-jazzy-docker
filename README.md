@@ -4,11 +4,29 @@ Must have Docker Desktop and WSL (Windows) installed. Only build the image if yo
 
 Currently, submodule SpiderCapstoneRobot is included.
 
+## Setup
+```bash
+docker volume create ros2-jazzy-ws
+./.docker-open.sh -bud
+
+# After first time, use
+./.docker-open.sh -ud
+```
+
 ## Volumes
 
 Uses a Docker volume called "ros2-jazzy-ws" to hold colcon build caches.
 
-## Commands
+
+## Scripts
+- .bind-hardware.sh - Bind hardware modules from Windows to WSL using usbipd
+- .docker-open.sh - Easily open interactive terminal in container. Can start/ stop container with flags
+  - b: Build the image
+  - u: (up) Start container and open interactive terminal
+  - d: (down) Stop container if no more terminal sessions are open -- Not working right on Mac
+  - h: Print help message
+
+## Other Commands
 - Create volume 
     - ``` docker volume create ros2-jazzy-ws ```
 
@@ -21,11 +39,6 @@ Uses a Docker volume called "ros2-jazzy-ws" to hold colcon build caches.
 - Stop container
     - ``` docker-compose down ```
 
-### Other commands
 - Build image
     - Not necessary unless changing Dockerfile / docker-compose specs
     - ``` docker build --tag gminton07/ros2-jazzy-full:[tag] . && docker push gminton07/ros2-jazzy-full:[tag] ```
-
-## Scripts
-- .bind-hardware.sh - Bind hardware modules from Windows to WSL using usbipd
-- .docker-open.sh - Easily open interactive terminal in container. Can start/ stop container with flags
