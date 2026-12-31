@@ -10,35 +10,37 @@ usage () {
 	Start a terminal session in the docker container.
 
 	Options
+	-h 	show this help message
 	-b 	build image
 	-u 	up, create and start container
 	-d 	down, stop and remove container; will not happen if terminal instances still running
-	-h 	start container with hardware config
+	-H 	start container with hardware config (stachable with -c)
+	-c 	start container with game controller config (stackable with -H)
 	EOF
 }
 
 main () {
 	# Parse options
 	local opt OPTIND OPTARG
-	local UP DOWN BUILD HARDWARE
-	HARDWARE="-f docker-compose.yml"
+	local UP DOWN BUILD COMPOSE
+	COMPOSE="-f docker-compose.yml"
 	UP=false
 	DOWN=false
-	while getopts 'budhc' opt; do
+	while getopts 'budhcH' opt; do
 		case "$opt" in
 			b) BUILD="--build";;
 			u) UP=true;;
 			d) DOWN=true;;
-			h) HARDWARE+=" -f docker-compose.hardware.yml";;
-			c) HARDWARE+=" -f docker-compose.controller.yml";;
-			?) usage >&2; return 1;;
+			H) COMPOSE+=" -f docker-compose.hardware.yml";;
+			c) COMPOSE+=" -f docker-compose.controller.yml";;
+			*) usage >&2; return 1;;
 		esac
 	done
 	shift "$(($OPTIND - 1))"
 
 	# Work through options
 	if [[ "$UP" == "true" ]]; then
-		docker-compose $HARDWARE up -d $BUILD
+		docker-compose $COMPOSE up -d $BUILD
 	fi
 
 	docker-compose exec jazzy bash

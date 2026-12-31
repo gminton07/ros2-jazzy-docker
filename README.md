@@ -7,10 +7,10 @@ Currently, submodule SpiderCapstoneRobot is included.
 ## Setup
 ```bash
 docker volume create ros2-jazzy-ws
-./.docker-open.sh -bud
+./.docker-open -bud
 
 # After first time, use
-./.docker-open.sh -ud
+./.docker-open -ud
 ```
 
 ## Custom Aliases
@@ -22,12 +22,14 @@ Uses a Docker volume called "ros2-jazzy-ws" to hold colcon build caches.
 
 
 ## Scripts
-- .bind-hardware.sh - Bind hardware modules from Windows to WSL using usbipd
-- .docker-open.sh - Easily open interactive terminal in container. Can start/ stop container with flags
+- .bind-hardware - Bind hardware modules from Windows to WSL using usbipd
+- .docker-open - Easily open interactive terminal in container. Can start/ stop container with flags
+  - h: Show help message
   - b: Build the image
   - u: (up) Start container and open interactive terminal
   - d: (down) Stop container if no more terminal sessions are open -- Not working right on Mac
-  - h: Print help message
+  - H: Use Servo2040 docker-compose config (Stackable with c)
+  - c: Use game controller docker-compose config (Stackable with H)
 
 ## Other Commands
 - Create volume 
