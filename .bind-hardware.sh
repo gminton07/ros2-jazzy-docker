@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 
 # Device hardware ids
-HW_ID="2e8a:0005" # Servo 2040
+HW_IDS=(
+	"2e8a:0005" # Servo 2040
+	"0079:181c" # RF-N64 controller
+)
 
-echo "Attaching ($HW_ID) to WSL..."
+for HW_ID in "${HW_IDS[@]}"; do
 
-usbipd.exe attach --wsl --hardware-id "$HW_ID"
+	printf "Attaching ($HW_ID) to WSL...\n"
 
-# Check that command succeeded
-if [ $? -eq 0 ]; then
-	echo "Success! Device attached."
-else
-	echo "Failed. Ensure device is plugged in and bound to Windows."
-fi
+	if usbipd.exe attach --wsl --hardware-id "$HW_ID"; then
+		printf "\tSuccess! Device attached.\n"
+	else
+		printf "\tFailed. Ensure device is plugged in and bound to Windows.\n"
+	fi
+done

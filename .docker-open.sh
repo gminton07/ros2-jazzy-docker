@@ -21,14 +21,16 @@ main () {
 	# Parse options
 	local opt OPTIND OPTARG
 	local UP DOWN BUILD HARDWARE
+	HARDWARE="-f docker-compose.yml"
 	UP=false
 	DOWN=false
-	while getopts 'budh' opt; do
+	while getopts 'budhc' opt; do
 		case "$opt" in
 			b) BUILD="--build";;
 			u) UP=true;;
 			d) DOWN=true;;
-			h) HARDWARE="-f docker-compose.yml -f docker-compose.hardware.yml";;
+			h) HARDWARE+=" -f docker-compose.hardware.yml";;
+			c) HARDWARE+=" -f docker-compose.controller.yml";;
 			?) usage >&2; return 1;;
 		esac
 	done

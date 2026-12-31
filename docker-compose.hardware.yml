@@ -1,5 +1,5 @@
+# Bind Servo2040
 services:
   jazzy:
     devices:
-      # Servo2040
       - /dev/ttyACM0:/dev/ttyACM0

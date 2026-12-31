@@ -1,0 +1,13 @@
+# Bind game controller
+services:
+  jazzy:
+    volumes:
+      - /dev/input:/dev/input
+    device_cgroup_rules:
+      # Allow the input devices
+      - "c 13:* rmw"
+    group_add:
+      - "995"
+    environment:
+      # Have SDL scal /dev/input directly
+      - SDL_JOYSTICK_DISABLE_UDEV=1
